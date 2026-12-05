@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=DRIVETRAIN
+GenericName=Bicycle Speed & Cadence Calculator
+Comment=Calcule a velocidade ou cadência de pedalada com visualização animada da transmissão
+Exec=drivetrain %U
+Icon=com.matheuscantalupo.drivetrain
+Type=Application
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=drivetrain
+Terminal=false

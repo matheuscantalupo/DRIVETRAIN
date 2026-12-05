@@ -1,0 +1,6 @@
+{
+  "name": "DRIVETRAIN — Bicycle Speed & Cadence",
+  "description": "Aplicativo de cálculo de velocidade e cadência de bicicletas com animação vetorial realista da transmissão, desenvolvido por Matheus Cantalupo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

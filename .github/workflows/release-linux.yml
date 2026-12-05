@@ -1,0 +1,57 @@
+name: Release Linux AppImage
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-appimage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run TypeScript check and automated tests
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Install Electron & Electron Builder for Linux packaging
+        run: npm install --no-save --no-package-lock --legacy-peer-deps electron electron-builder
+
+      - name: Build Linux x86_64 AppImage
+        run: npx electron-builder --linux AppImage --x64 --publish never
+
+      - name: Generate SHA-256 checksums
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          cd release
+          sha256sum Drivetrain-${VERSION}-x86_64.AppImage > Drivetrain-${VERSION}-SHA256SUMS.txt
+          cat Drivetrain-${VERSION}-SHA256SUMS.txt
+
+      - name: Create GitHub Release and attach AppImage + SHA256SUMS
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          files: |
+            release/Drivetrain-*-x86_64.AppImage
+            release/Drivetrain-*-SHA256SUMS.txt
+          generate_release_notes: true

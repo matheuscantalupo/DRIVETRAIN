@@ -1,0 +1,32 @@
+appId: com.matheuscantalupo.drivetrain
+productName: DRIVETRAIN
+copyright: Copyright © 2026 Matheus Cantalupo
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  category: Utility
+  executableName: drivetrain
+  icon: build/icons
+  desktop:
+    entry:
+      Name: DRIVETRAIN
+      GenericName: Bicycle Speed & Cadence Calculator
+      Comment: Calcule a velocidade ou cadência de pedalada com visualização animada da transmissão
+      Categories: Utility;
+      StartupWMClass: drivetrain
+      Terminal: false
+
+appImage:
+  artifactName: Drivetrain-${version}-x86_64.AppImage
