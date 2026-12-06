@@ -65,11 +65,11 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
   return (
     <section
       aria-label="Calculadora de velocidade e cadência"
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-2"
     >
       {/* 2. Mode selector */}
-      <div className="rounded-xl border border-[var(--adw-border)] bg-[var(--adw-card-bg)] p-2.5">
-        <div className="mb-1.5 text-xs font-medium text-[var(--adw-muted)]">
+      <div className="rounded-xl border border-[var(--adw-border)] bg-[var(--adw-card-bg)] p-2">
+        <div className="mb-1 text-xs font-medium text-[var(--adw-muted)]">
           Modo de cálculo
         </div>
         <div
@@ -81,7 +81,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
             type="button"
             aria-pressed={isSpeedMode}
             onClick={() => onModeChange('speed')}
-            className={`min-h-[40px] px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
               isSpeedMode
                 ? 'bg-[var(--adw-card-bg)] text-[var(--adw-fg)] shadow-xs border border-[var(--adw-border)]'
                 : 'text-[var(--adw-muted)] hover:text-[var(--adw-fg)]'
@@ -93,7 +93,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
             type="button"
             aria-pressed={!isSpeedMode}
             onClick={() => onModeChange('cadence')}
-            className={`min-h-[40px] px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
               !isSpeedMode
                 ? 'bg-[var(--adw-card-bg)] text-[var(--adw-fg)] shadow-xs border border-[var(--adw-border)]'
                 : 'text-[var(--adw-muted)] hover:text-[var(--adw-fg)]'
@@ -107,8 +107,8 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
       {/* 3. Horizontal Slider + 4. Result */}
       <div className="rounded-xl border border-[var(--adw-border)] bg-[var(--adw-card-bg)] divide-y divide-[var(--adw-border)]">
         {/* Slider area */}
-        <div className="px-4 py-3">
-          <div className="flex items-baseline justify-between gap-2 mb-1">
+        <div className="px-4 py-2">
+          <div className="flex items-baseline justify-between gap-2 mb-0.5">
             <label
               htmlFor="calculator-primary-slider"
               className="text-sm font-medium text-[var(--adw-fg)]"
@@ -120,7 +120,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
             </span>
           </div>
 
-          <div className="flex items-baseline gap-1.5 mb-1.5">
+          <div className="flex items-baseline gap-1.5 mb-1">
             <span
               data-testid="slider-selected-value"
               className="text-2xl font-bold font-mono tabular-nums text-[var(--adw-fg)]"
@@ -171,7 +171,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
             />
           )}
 
-          <div className="mt-1.5 flex items-center justify-between text-xs font-mono tabular-nums text-[var(--adw-muted)]">
+          <div className="mt-1 flex items-center justify-between text-xs font-mono tabular-nums text-[var(--adw-muted)]">
             <span>{isSpeedMode ? '0 RPM' : '0,0 km/h'}</span>
             <span data-testid="slider-scale-max">
               {isSpeedMode ? '300 RPM' : `${formattedMaxSpeed} km/h`}
@@ -181,7 +181,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
           {!isSpeedMode && (
             <p
               data-testid="config-max-speed"
-              className="mt-2 text-xs text-[var(--adw-muted)] font-mono tabular-nums"
+              className="mt-1 text-xs text-[var(--adw-muted)] font-mono tabular-nums"
             >
               Máximo nesta configuração: {formattedMaxSpeed} km/h (300 RPM)
             </p>
@@ -189,7 +189,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
         </div>
 
         {/* Highlighted result */}
-        <div className="px-4 py-3 bg-[var(--adw-surface-alt)]/45" aria-live="polite">
+        <div className="px-4 py-2 bg-[var(--adw-surface-alt)]/45" aria-live="polite">
           <div className="text-xs font-medium text-[var(--adw-muted)] mb-0.5">
             {resultLabel}
           </div>

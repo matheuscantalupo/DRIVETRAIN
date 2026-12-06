@@ -27,7 +27,7 @@ export const ToothSlider: React.FC<ToothSliderProps> = ({
   const fillPercent = span > 0 ? ((value - min) / span) * 100 : 0;
 
   return (
-    <div className="px-4 py-2">
+    <div className="px-4 py-1.5">
       <div className="flex items-baseline justify-between gap-2 mb-0.5">
         <label
           htmlFor={id}

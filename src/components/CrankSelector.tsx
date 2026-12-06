@@ -8,7 +8,7 @@ interface CrankSelectorProps {
 
 export const CrankSelector: React.FC<CrankSelectorProps> = ({ valueMm, onChange }) => {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+    <div className="flex items-center justify-between gap-3 px-4 py-2">
       <div className="min-w-0">
         <label htmlFor="crank-length-select" className="block text-sm font-medium text-[var(--adw-fg)]">
           Pedivela

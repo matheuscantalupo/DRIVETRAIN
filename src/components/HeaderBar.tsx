@@ -53,7 +53,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-4 sm:px-6 h-14 border-b border-[var(--adw-border)] bg-[var(--adw-header-bg)]">
+    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-4 sm:px-6 h-12 border-b border-[var(--adw-border)] bg-[var(--adw-header-bg)]">
       {/* Brand identity */}
       <div className="flex items-center gap-2.5 min-w-0">
         <svg

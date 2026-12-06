@@ -164,10 +164,10 @@ export default function App() {
         onOpenAbout={() => setIsAboutOpen(true)}
       />
 
-      <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-3.5">
+      <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5">
         <div className="grid grid-cols-1 lg:grid-cols-[410px_minmax(0,1fr)] gap-5 items-stretch">
           {/* Left column: 1. Configuration, 2. Mode, 3. Slider, 4. Result */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             {/* 1. Drivetrain configuration */}
             <section
               aria-label="Configuração da transmissão"

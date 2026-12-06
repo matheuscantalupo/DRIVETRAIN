@@ -77,8 +77,8 @@ export const TyreSelector: React.FC<TyreSelectorProps> = ({ selectedTyre, onSele
   }, [isOpen]);
 
   return (
-    <div ref={containerRef} className="relative px-4 py-2.5">
-      <div className="flex flex-col gap-1.5">
+    <div ref={containerRef} className="relative px-4 py-2">
+      <div className="flex flex-col gap-1">
         <div className="flex items-baseline justify-between gap-2">
           <label
             htmlFor="tyre-selector-trigger"
@@ -98,7 +98,7 @@ export const TyreSelector: React.FC<TyreSelectorProps> = ({ selectedTyre, onSele
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
-          className="flex items-center justify-between gap-2 w-full min-h-[42px] px-3 py-2 rounded-lg border border-[var(--adw-border)] bg-[var(--adw-surface-alt)] hover:bg-black/5 dark:hover:bg-white/10 text-left transition-colors"
+          className="flex items-center justify-between gap-2 w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-[var(--adw-border)] bg-[var(--adw-surface-alt)] hover:bg-black/5 dark:hover:bg-white/10 text-left transition-colors"
         >
           <span className="truncate text-sm font-medium text-[var(--adw-fg)]">
             {selectedTyre.displayLabel}
