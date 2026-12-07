@@ -9,7 +9,14 @@ directories:
 files:
   - dist/**/*
   - electron/**/*
+  - build/icons/*.png
   - package.json
+
+extraResources:
+  - from: build/icons
+    to: icons
+    filter:
+      - "*.png"
 
 linux:
   target:
@@ -18,6 +25,7 @@ linux:
         - x64
   category: Utility
   executableName: drivetrain
+  syncDesktopName: true
   icon: build/icons
   desktop:
     entry:
@@ -25,7 +33,6 @@ linux:
       GenericName: Bicycle Speed & Cadence Calculator
       Comment: Calcule a velocidade ou cadência de pedalada com visualização animada da transmissão
       Categories: Utility;
-      StartupWMClass: drivetrain
       Terminal: false
 
 appImage:

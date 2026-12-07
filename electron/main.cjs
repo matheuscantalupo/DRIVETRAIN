@@ -1,13 +1,34 @@
-const { app, BrowserWindow, ipcMain, nativeTheme } = require('electron');
+const { app, BrowserWindow, ipcMain, nativeImage, nativeTheme } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const APP_ID = 'com.matheuscantalupo.drivetrain';
+const DESKTOP_NAME = `${APP_ID}.desktop`;
 const isDev = Boolean(process.env.VITE_DEV_SERVER_URL);
 
 app.setName('drivetrain');
 if (typeof app.setDesktopName === 'function') {
-  app.setDesktopName(`${APP_ID}.desktop`);
+  app.setDesktopName(DESKTOP_NAME);
+}
+
+function resolveAppIcon() {
+  const candidates = [
+    path.join(process.resourcesPath || '', 'icons', '256x256.png'),
+    path.join(process.resourcesPath || '', 'icons', '512x512.png'),
+    path.join(__dirname, '..', 'build', 'icons', '256x256.png'),
+    path.join(__dirname, '..', 'build', 'icons', '512x512.png'),
+    path.join(__dirname, '..', 'build', 'icons', 'icon.png'),
+  ];
+
+  for (const candidate of candidates) {
+    if (candidate && fs.existsSync(candidate)) {
+      const img = nativeImage.createFromPath(candidate);
+      if (!img.isEmpty()) {
+        return img;
+      }
+    }
+  }
+  return undefined;
 }
 
 function getSettingsFilePath() {
@@ -88,15 +109,15 @@ function writePersistedSettings(payload) {
 }
 
 function createMainWindow() {
-  const iconPath = path.join(__dirname, '..', 'build', 'icons', '512x512.png');
+  const appIcon = resolveAppIcon();
   const win = new BrowserWindow({
     width: 1180,
-    height: 760,
+    height: 780,
     minWidth: 380,
     minHeight: 600,
     title: 'DRIVETRAIN — Bicycle Speed & Cadence',
     autoHideMenuBar: true,
-    icon: fs.existsSync(iconPath) ? iconPath : undefined,
+    icon: appIcon,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -105,6 +126,10 @@ function createMainWindow() {
       webSecurity: true,
     },
   });
+
+  if (appIcon && typeof win.setIcon === 'function') {
+    win.setIcon(appIcon);
+  }
 
   win.setMenuBarVisibility(false);
 

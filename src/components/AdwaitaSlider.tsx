@@ -36,7 +36,7 @@ export const AdwaitaSlider: React.FC<AdwaitaSliderProps> = ({
     : 0;
 
   return (
-    <div className="py-1">
+    <div className="py-0.5">
       <input
         id={id}
         type="range"

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import QRCode from 'qrcode';
+import { APP_INFO } from '../src/config/appInfo';
 import { PIX_DONATION_CONFIG } from '../src/config/pix';
 import {
   DEFAULT_SETTINGS,
@@ -21,6 +22,8 @@ test('CRC16-CCITT-FALSE matches standard vector 123456789 -> 29B1', () => {
 });
 
 test('default configuration uses 50T chainring, 11T cog, and 90 RPM when no settings exist', () => {
+  assert.equal(APP_INFO.version, '1.0.3');
+  assert.equal(APP_INFO.appId, 'com.matheuscantalupo.drivetrain');
   assert.equal(CHAINRING_DEFAULT, 50);
   assert.equal(COG_DEFAULT, 11);
   assert.equal(DEFAULT_CADENCE_RPM, 90);

@@ -10,6 +10,7 @@ import { formatPtBrNumber } from '../calculations/drivetrainMath';
 interface DrivetrainCanvasProps {
   chainringTeeth: number;
   cogTeeth: number;
+  gearRatio: number;
   circumferenceMm: number;
   tyreWidthMm: number;
   crankLengthMm: number;
@@ -25,6 +26,7 @@ const SPOKE_COUNT = 24;
 export const DrivetrainCanvas: React.FC<DrivetrainCanvasProps> = ({
   chainringTeeth,
   cogTeeth,
+  gearRatio,
   circumferenceMm,
   tyreWidthMm,
   crankLengthMm,
@@ -274,21 +276,25 @@ export const DrivetrainCanvas: React.FC<DrivetrainCanvasProps> = ({
     >
       {/* Top mechanical telemetry strip inside stage */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--adw-border)] bg-[var(--adw-card-bg)]/80 text-xs">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--adw-muted)]">
-          <span className="font-medium text-[var(--adw-fg)]">Transmissão mecânica</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="font-medium text-[var(--adw-fg)]">
+            Relação de transmissão mecânica:
+          </span>
+          <span
+            data-testid="gear-ratio-value"
+            className="font-mono tabular-nums font-semibold text-[var(--adw-fg)]"
+          >
+            {formatPtBrNumber(gearRatio, 3)} : 1 ({chainringTeeth}/{cogTeeth})
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--adw-muted)] font-mono tabular-nums">
+          <span>
             Coroa {chainringTeeth}D ({formatPtBrNumber(cadenceRpm, 1)} RPM)
           </span>
           <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">
+          <span>
             Pinhão {cogTeeth}D ({formatPtBrNumber(wheelRpm, 1)} RPM)
           </span>
-        </div>
-        <div className="flex items-center gap-2 text-[var(--adw-muted)] font-mono tabular-nums">
-          <span>{tyreLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span>Pedivela {formatPtBrNumber(crankLengthMm, Number.isInteger(crankLengthMm) ? 0 : 1)} mm</span>
         </div>
       </div>
 

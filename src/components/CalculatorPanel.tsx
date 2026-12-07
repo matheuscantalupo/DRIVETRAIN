@@ -65,7 +65,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
   return (
     <section
       aria-label="Calculadora de velocidade e cadência"
-      className="flex flex-col gap-2"
+      className="flex flex-col gap-1.5"
     >
       {/* 2. Mode selector */}
       <div className="rounded-xl border border-[var(--adw-border)] bg-[var(--adw-card-bg)] p-2">
@@ -75,13 +75,13 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
         <div
           role="group"
           aria-label="Modo de cálculo"
-          className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[var(--adw-surface-alt)]"
+          className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[var(--adw-surface-alt)]"
         >
           <button
             type="button"
             aria-pressed={isSpeedMode}
             onClick={() => onModeChange('speed')}
-            className={`min-h-[36px] px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
+            className={`min-h-[34px] px-3 py-1 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
               isSpeedMode
                 ? 'bg-[var(--adw-card-bg)] text-[var(--adw-fg)] shadow-xs border border-[var(--adw-border)]'
                 : 'text-[var(--adw-muted)] hover:text-[var(--adw-fg)]'
@@ -93,7 +93,7 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
             type="button"
             aria-pressed={!isSpeedMode}
             onClick={() => onModeChange('cadence')}
-            className={`min-h-[36px] px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
+            className={`min-h-[34px] px-3 py-1 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
               !isSpeedMode
                 ? 'bg-[var(--adw-card-bg)] text-[var(--adw-fg)] shadow-xs border border-[var(--adw-border)]'
                 : 'text-[var(--adw-muted)] hover:text-[var(--adw-fg)]'
@@ -208,13 +208,9 @@ export const CalculatorPanel: React.FC<CalculatorPanelProps> = ({
             </span>
           </div>
 
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--adw-muted)] font-mono tabular-nums">
-            <span data-testid="gear-ratio-value">
-              Relação {formatPtBrNumber(metrics.gearRatio, 3)}
-            </span>
-            <span aria-hidden="true">·</span>
+          <div className="mt-1.5 text-xs text-[var(--adw-muted)] font-mono tabular-nums">
             <span data-testid="development-value">
-              Desenvolvimento {formatPtBrNumber(metrics.developmentMeters, 3)} m
+              Desenvolvimento: {formatPtBrNumber(metrics.developmentMeters, 3)} m
             </span>
           </div>
         </div>

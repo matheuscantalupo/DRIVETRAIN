@@ -2,11 +2,12 @@
   "name": "drivetrain",
   "productName": "DRIVETRAIN",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Bicycle Speed & Cadence calculator with realistic SVG drivetrain animation, by Matheus Cantalupo.",
   "author": "Matheus Cantalupo",
   "license": "MIT",
   "main": "electron/main.cjs",
+  "desktopName": "com.matheuscantalupo.drivetrain.desktop",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",

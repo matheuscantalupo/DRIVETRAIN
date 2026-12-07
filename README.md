@@ -124,17 +124,17 @@ chmod +x scripts/build-appimage.sh scripts/generate-checksums.sh
 
 O script verifica tipos, executa os testes, compila o frontend, instala `electron` e `electron-builder` caso ainda não estejam presentes e gera em `release/`:
 
-- `Drivetrain-1.0.2-x86_64.AppImage`
-- `Drivetrain-1.0.2-SHA256SUMS.txt`
+- `Drivetrain-1.0.3-x86_64.AppImage`
+- `Drivetrain-1.0.3-SHA256SUMS.txt`
 
 ---
 
 ## 9. Integração ao GNOME com Gear Lever
 
-1. Baixe o arquivo `Drivetrain-1.0.2-x86_64.AppImage`.
+1. Baixe o arquivo `Drivetrain-1.0.3-x86_64.AppImage`.
 2. Abra o aplicativo **Gear Lever** no Linux (Fedora, Bazzite, Ubuntu etc.).
 3. Arraste o arquivo `.AppImage` para dentro do Gear Lever e clique em **Move to app menu** / **Unlock**.
-4. O Gear Lever reconhecerá automaticamente o ícone, a categoria `Utility`, o arquivo `.desktop` (`com.matheuscantalupo.drivetrain`) e o `StartupWMClass=drivetrain`.
+4. O Gear Lever reconhecerá automaticamente o ícone, a categoria `Utility`, o arquivo `.desktop` (`com.matheuscantalupo.drivetrain.desktop`) e o `StartupWMClass=com.matheuscantalupo.drivetrain`.
 
 ### Localização dos dados persistentes
 
@@ -157,21 +157,21 @@ Você não precisa ter conhecimento prévio do GitHub para publicar e gerar o Ap
    ```bash
    git init
    git add .
-   git commit -m "Versão 1.0.2 do DRIVETRAIN"
+   git commit -m "Versão 1.0.3 do DRIVETRAIN"
    git branch -M main
    git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
    git push -u origin main
    ```
 5. **Gere o AppImage automaticamente via GitHub Actions**:
    ```bash
-   git tag v1.0.2
-   git push origin v1.0.2
+   git tag v1.0.3
+   git push origin v1.0.3
    ```
-   O workflow `.github/workflows/release-linux.yml` será disparado automaticamente, executará todos os testes, compilará o `Drivetrain-1.0.2-x86_64.AppImage`, calculará o `Drivetrain-1.0.2-SHA256SUMS.txt` e publicará ambos na aba **Releases** do seu repositório.
+   O workflow `.github/workflows/release-linux.yml` será disparado automaticamente, executará todos os testes, compilará o `Drivetrain-1.0.3-x86_64.AppImage`, calculará o `Drivetrain-1.0.3-SHA256SUMS.txt` e publicará ambos na aba **Releases** do seu repositório.
 
 ### Atualização do aplicativo
 
-Para lançar uma nova versão no futuro: atualize a versão em `package.json`, `package-lock.json`, `src/config/appInfo.ts` e `CHANGELOG.md`, faça commit na branch `main` e crie uma nova tag (ex.: `git tag v1.0.3 && git push origin v1.0.3`).
+Para lançar uma nova versão no futuro: atualize a versão em `package.json`, `package-lock.json`, `src/config/appInfo.ts` e `CHANGELOG.md`, faça commit na branch `main` e crie uma nova tag (ex.: `git tag v1.0.4 && git push origin v1.0.4`).
 
 ---
 

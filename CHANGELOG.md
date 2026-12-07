@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
+## [1.0.3] - 2026-12-06
+
+### Adicionado
+- Exibição completa da **Relação de transmissão** resultante da combinação selecionada de **Coroa** e **Pinhão** (ex.: `Relação de transmissão: 4,545 : 1 (50/11)`) na área de resultados da calculadora, junto ao desenvolvimento.
+
+### Corrigido
+- Correção da exibição do ícone do aplicativo na dock/painel do Linux após a abertura do AppImage: inclusão dos ícones PNG nos recursos embutidos (`extraResources` / `app.asar`), carregamento explícito via `nativeImage` na `BrowserWindow` (`win.setIcon`), definição de `desktopName` em `package.json` (`com.matheuscantalupo.drivetrain.desktop`) e habilitação de `linux.syncDesktopName: true` para alinhar `StartupWMClass` e `app_id` em sessões X11 e Wayland.
+- Empacotamento atualizado dos artefatos de distribuição (`Drivetrain-1.0.3-x86_64.AppImage`, `Drivetrain-1.0.3-source.zip` e `Drivetrain-1.0.3-SHA256SUMS.txt`).
+
 ## [1.0.2] - 2026-12-05
 
 ### Alterado
